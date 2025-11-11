@@ -1,0 +1,147 @@
+<div class="player-summary-container">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Loading player data...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error-container">
+    <div class="error-message">
+      <h3>Error</h3>
+      <p>{{ error }}</p>
+      <button class="retry-btn" (click)="loadPlayerData(0)">Retry</button>
+    </div>
+  </div>
+
+  <!-- Player Data -->
+  <div *ngIf="playerData && !loading && !error" class="player-content">
+    <!-- Player Header -->
+    <div class="player-header">
+      <h1>{{ playerData.name }}</h1>
+      <div class="player-id">Player ID: {{ playerData.playerID }}</div>
+    </div>
+
+    <!-- Overall Stats -->
+    <div class="overall-stats">
+      <h2>Season Totals</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">{{ playerData.totalShotAttempts }}</div>
+          <div class="stat-label">Shot Attempts</div>
+          <div class="stat-rank" [style.color]="getRankColor(playerData.totalShotAttemptsRank)">
+            Rank: {{ playerData.totalShotAttemptsRank }}
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">{{ playerData.totalPoints }}</div>
+          <div class="stat-label">Points</div>
+          <div class="stat-rank" [style.color]="getRankColor(playerData.totalPointsRank)">
+            Rank: {{ playerData.totalPointsRank }}
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">{{ playerData.totalPasses }}</div>
+          <div class="stat-label">Passes</div>
+          <div class="stat-rank" [style.color]="getRankColor(playerData.totalPassesRank)">
+            Rank: {{ playerData.totalPassesRank }}
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">{{ playerData.totalPotentialAssists }}</div>
+          <div class="stat-label">Potential Assists</div>
+          <div class="stat-rank" [style.color]="getRankColor(playerData.totalPotentialAssistsRank)">
+            Rank: {{ playerData.totalPotentialAssistsRank }}
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">{{ playerData.totalTurnovers }}</div>
+          <div class="stat-label">Turnovers</div>
+          <div class="stat-rank" [style.color]="getRankColor(playerData.totalTurnoversRank)">
+            Rank: {{ playerData.totalTurnoversRank }}
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">{{ playerData.totalPassingTurnovers }}</div>
+          <div class="stat-label">Passing Turnovers</div>
+          <div class="stat-rank" [style.color]="getRankColor(playerData.totalPassingTurnoversRank)">
+            Rank: {{ playerData.totalPassingTurnoversRank }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Type Selector -->
+    <div class="action-type-selector">
+      <h2>Action Type Breakdown</h2>
+      <div class="action-buttons">
+        <button 
+          *ngFor="let actionType of actionTypes"
+          [class.active]="selectedActionType === actionType"
+          (click)="onActionTypeChange(actionType)"
+          class="action-btn">
+          {{ actionTypeLabels[actionType] }}
+          <span class="action-count">{{ getActionCount(actionType) }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Basketball Court Visualization -->
+    <div class="court-section">
+      <app-basketball-court
+        [shots]="getCurrentActionData()?.shots || []"
+        [passes]="getCurrentActionData()?.passes || []"
+        [turnovers]="getCurrentActionData()?.turnovers || []"
+        [actionType]="selectedActionType"
+        [showShots]="true"
+        [showPasses]="true"
+        [showTurnovers]="true">
+      </app-basketball-court>
+    </div>
+
+    <!-- Action Type Stats -->
+    <div class="action-stats" *ngIf="getCurrentActionData()">
+      <h3>{{ actionTypeLabels[selectedActionType] }} Statistics</h3>
+      <div class="action-stats-grid">
+        <div class="action-stat">
+          <span class="action-stat-label">Shots:</span>
+          <span class="action-stat-value">{{ getCurrentActionData()!.totalShotAttempts }}</span>
+        </div>
+        <div class="action-stat">
+          <span class="action-stat-label">Points:</span>
+          <span class="action-stat-value">{{ getCurrentActionData()!.totalPoints }}</span>
+        </div>
+        <div class="action-stat">
+          <span class="action-stat-label">Passes:</span>
+          <span class="action-stat-value">{{ getCurrentActionData()!.totalPasses }}</span>
+        </div>
+        <div class="action-stat">
+          <span class="action-stat-label">Potential Assists:</span>
+          <span class="action-stat-value">{{ getCurrentActionData()!.totalPotentialAssists }}</span>
+        </div>
+        <div class="action-stat">
+          <span class="action-stat-label">Turnovers:</span>
+          <span class="action-stat-value">{{ getCurrentActionData()!.totalTurnovers }}</span>
+        </div>
+        <div class="action-stat">
+          <span class="action-stat-label">Passing Turnovers:</span>
+          <span class="action-stat-value">{{ getCurrentActionData()!.totalPassingTurnovers }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Player Selector -->
+    <div class="player-selector">
+      <h3>View Different Player</h3>
+      <div class="player-buttons">
+        <button 
+          *ngFor="let playerId of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+          [class.active]="playerData.playerID === playerId"
+          (click)="loadPlayerData(playerId)"
+          class="player-btn">
+          Player {{ playerId }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<script type="text/javascript" src="./js/jquery3.7.1.js"></script>
+    <title>Basketball Court</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        canvas {
+            border: 1px solid #333;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="myCanvas" width="800" height="600"></canvas>
+
+    <script>
+        // Get Canvas element and drawing context
+        const canvas = document.getElementById('myCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Set rectangle styles
+        ctx.fillStyle = '#FFFFFF';  // Fill color
+        ctx.strokeStyle = '#000000'; // Border color
+        ctx.lineWidth = 2;           // Border width
+        
+        
+        // Draw border rectangle
+        ctx.strokeRect(150, 50, 500, 500);
+		
+		
+		
+		// Draw bottom semicircle
+		function drawBottomSemicircle(width,direction) {
+			ctx.beginPath();
+			ctx.arc(400, 50, width, 0, Math.PI, direction); // false means counterclockwise direction
+			ctx.strokeStyle = '#000000';
+			ctx.lineWidth = 2;
+			ctx.stroke();
+		}
+        drawBottomSemicircle(80,false);
+		drawBottomSemicircle(25,false);
+		
+		function drawLine(startPointX,startPointY,endPointX,endPointY,color,lineWidth){
+			var context = ctx;
+			if(lineWidth){
+				context.lineWidth = lineWidth;
+			}else{
+				context.lineWidth = 2;
+			}
+			
+			context.strokeStyle = color;
+			context.beginPath();
+			context.moveTo(startPointX, startPointY);
+			context.lineTo(endPointX, endPointY);
+			context.stroke();
+			// context.beginPath();
+		}
+		drawLine(150,250,200,250);
+		drawLine(600,250,650,250);
+		
+		drawLine(200,400,200,550,'black');
+		drawLine(600,400,600,550,'black');
+		
+		drawLine(300,550,300,540,'black');
+		drawLine(500,550,500,540,'black');
+		
+		
+		// Draw sector function
+		function drawSector(centerX,centerY,radiusInput,startAngleInput,endAngleInput,xuxianFlag,type,fillColor) {
+			const strokeColor = "black";
+			ctx.beginPath();
+			ctx.moveTo(centerX, centerY);
+			ctx.arc(
+				centerX, centerY,       // Center coordinates
+				radiusInput,                // Radius
+				startAngleInput,            // Start angle (radians)
+				endAngleInput,              // End angle (radians)
+				type                  // Counterclockwise direction
+			);
+			if(xuxianFlag){
+				 ctx.setLineDash([10, 5]); // 10px solid line, 5px blank
+			}
+			// Close path
+			ctx.closePath();
+			
+			// Set styles and draw
+			// ctx.fillStyle = fillColor;
+			if(fillColor){
+				ctx.fillStyle = fillColor;
+			}
+			ctx.strokeStyle = strokeColor;
+			ctx.lineWidth = 1;
+			
+			// Fill and stroke
+			ctx.fill();
+			ctx.stroke();
+			ctx.setLineDash([]);
+		}
+		drawSector(400,500,223.6,(Math.PI/180)*(-26.57),(Math.PI/180)*(-153.43),false,true);
+		drawSector(400,370,50,(Math.PI/180)*0,(Math.PI/180)*180,false,true);
+		drawSector(400,370,50,(Math.PI/180)*0,(Math.PI/180)*180,true,false);
+		drawSector(400,500,40,(Math.PI/180)*0,(Math.PI/180)*180,false,true)
+		drawLine(360,500,360,510,"black",1);
+		drawLine(440,500,440,510,"black",1);
+		// Backboard
+		drawLine(365,510,435,510,"black");
+		
+		
+		
+		drawLine(400,500,200,400,"white");
+		drawLine(400,500,600,400,"white");
+		
+		ctx.strokeStyle = '#000000'; // Border color
+		ctx.lineWidth = 2;           // Border width
+		// Draw border rectangle
+		ctx.strokeRect(340, 370, 120, 180);
+		drawLine(350,550,350,370,"black");
+		drawLine(450,550,450,370,"black");
+		// Left free throw line
+		drawLine(340,480,335,480,"black");
+		drawLine(340,470,335,470,"black");
+		drawLine(340,445,335,445,"black");
+		drawLine(340,410,335,410,"black");
+		// Right free throw line
+		drawLine(460,480,465,480,"black");
+		drawLine(460,470,465,470,"black");
+		drawLine(460,445,465,445,"black");
+		drawLine(460,410,465,410,"black");
+		
+		function drawDashed(startPointX,startPointY,endPointX,endPointY) {
+		    var context = ctx;
+		    context.lineWidth = 2;
+		    context.strokeStyle = 'green';
+		    context.beginPath();
+		    // 5 is solid line length, 15 is dashed line length
+		    context.setLineDash([10, 10]);
+		    context.moveTo(startPointX, startPointY);
+		    context.lineTo(endPointX, endPointY);
+		    context.stroke();
+		    context.beginPath();
+		}
+		drawDashed(400,50,400,550);
+		drawDashed(150,500,650,500);
+		
+		drawSector(400,500,5,(Math.PI/180)*0,(Math.PI/180)*360,false,true,"black");
+		
+		
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+Basketball Analytics Database Schema
+====================================
+
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│      Team       │    │      Game       │    │     Player      │
+├─────────────────┤    ├─────────────────┤    ├─────────────────┤
+│ id (PK)         │    │ id (PK)         │    │ id (PK)         │
+│ name            │    │ date            │    │ name            │
+└─────────────────┘    └─────────────────┘    │ team_id (FK)    │
+                                              └─────────────────┘
+                                                        │
+                                                        │
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│      Shot       │    │      Pass       │    │    Turnover     │
+├─────────────────┤    ├─────────────────┤    ├─────────────────┤
+│ id (PK)         │    │ id (PK)         │    │ id (PK)         │
+│ player_id (FK)  │    │ player_id (FK)  │    │ player_id (FK)  │
+│ game_id (FK)    │    │ game_id (FK)    │    │ game_id (FK)    │
+│ action_type     │    │ action_type     │    │ action_type     │
+│ points          │    │ completed_pass  │    │ tov_loc_x       │
+│ shot_loc_x      │    │ potential_assist│    │ tov_loc_y       │
+│ shot_loc_y      │    │ turnover        │    └─────────────────┘
+│ shooting_foul   │    │ ball_start_loc_x│
+└─────────────────┘    │ ball_start_loc_y│
+                       │ ball_end_loc_x  │
+                       │ ball_end_loc_y  │
+                       └─────────────────┘
+
+Action Types (enum):
+- pickAndRoll (Pick & Roll)
+- isolation (Isolation)
+- postUp (Post-up)
+- offBallScreen (Off-Ball Screen)
+
+Key Relationships:
+- Player → Team (Many-to-One)
+- Shot → Player (Many-to-One)
+- Shot → Game (Many-to-One)
+- Pass → Player (Many-to-One)
+- Pass → Game (Many-to-One)
+- Turnover → Player (Many-to-One)
+- Turnover → Game (Many-to-One)
+
+Spatial Data:
+- All location coordinates stored as float fields
+- Court coordinates in feet for visualization
+- Enables heat maps and shot charts

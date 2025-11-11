@@ -1,0 +1,56 @@
+<div class="basketball-court-container">
+  <div class="court-header">
+    <h3>{{ actionTypeLabels[actionType] }} - Player Actions</h3>
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-shot legend-shot-3"></div>
+        <span>3-Pointers</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-shot legend-shot-2"></div>
+        <span>2-Pointers</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-shot legend-shot-0"></div>
+        <span>Misses</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-pass legend-pass-assist"></div>
+        <span>Potential Assists</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-pass legend-pass-regular"></div>
+        <span>Regular Passes</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-pass legend-pass-turnover"></div>
+        <span>Pass Turnovers</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-turnover"></div>
+        <span>Turnovers</span>
+      </div>
+    </div>
+  </div>
+  
+  <canvas #canvas 
+          width="800" 
+          height="600"
+          class="basketball-court">
+  </canvas>
+  
+  <div class="court-stats">
+    <div class="stat-item">
+      <span class="stat-label">Shots:</span>
+      <span class="stat-value">{{ shots.length }}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Passes:</span>
+      <span class="stat-value">{{ passes.length }}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Turnovers:</span>
+      <span class="stat-value">{{ turnovers.length }}</span>
+    </div>
+  </div>
+</div>
